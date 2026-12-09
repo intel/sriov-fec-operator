@@ -113,6 +113,7 @@ data:
                 {
                     "resourceName": "{{ .SRIOV_FEC_VRB2_RESOURCE_NAME }}",
                     "deviceType": "accelerator",
+                    "excludeTopology": true,
                     "selectors": {
                         "vendors": ["8086"],
                         "devices": ["57c3"],

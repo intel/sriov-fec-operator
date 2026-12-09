@@ -80,12 +80,15 @@ var _ = Describe("clearLog", func() {
 var _ = Describe("requestTelemetry", func() {
 	It("socket doesn't exists", func() {
 		err := requestTelemetry("0000:ff:ff.0", utils.NewLogger())
-		Expect(err).To(MatchError("dial unix /tmp/pf_bb_config.0000:ff:ff.0.sock: connect: no such file or directory"))
+		Expect(err).To(MatchError("dial unix /run/pf_bb_config/pf_bb_config.0000:ff:ff.0.sock: connect: no such file or directory"))
 	})
 
 	It("socket exists and responds correctly", func() {
 		pciAddr := "1111:11:23.1"
-		listener, err := net.Listen("unix", fmt.Sprintf("/tmp/pf_bb_config.%v.sock", pciAddr))
+		Expect(os.MkdirAll("/run/pf_bb_config", 0700)).To(Succeed())
+		sockPath := fmt.Sprintf("/run/pf_bb_config/pf_bb_config.%v.sock", pciAddr)
+		defer os.Remove(sockPath)
+		listener, err := net.Listen("unix", sockPath)
 		Expect(err).To(BeNil())
 		defer listener.Close()
 

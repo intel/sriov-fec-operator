@@ -251,7 +251,7 @@ func (p *pfBBConfigController) stopPfBBConfig(pciAddress string) error {
 
 	// TODO: Remove workaround
 	// Code below implements workaround problem related with pf_bb_config app. Ticket describing an issue SCSY-190446
-	sockFileToBeDeleted := fmt.Sprintf("/tmp/pf_bb_config.%s.sock", pciAddress)
+	sockFileToBeDeleted := fmt.Sprintf("/run/pf_bb_config/pf_bb_config.%s.sock", pciAddress)
 	p.log.WithField("applying-work-around", "SCSY-190446").Info("deleting", sockFileToBeDeleted)
 
 	if err := os.Remove(sockFileToBeDeleted); err != nil {

@@ -5,7 +5,7 @@ FROM golang:1.25 AS builder
 
 WORKDIR /workspace-pf
 
-RUN git clone --depth 1 --branch v25.01 https://github.com/intel/pf-bb-config /workspace-pf/pf-bb-config
+RUN git clone --depth 1 --branch v26.11 https://github.com/intel/pf-bb-config /workspace-pf/pf-bb-config
 
 WORKDIR /workspace-pf/pf-bb-config
 
@@ -38,7 +38,7 @@ RUN curl -L https://pci-ids.ucw.cz/v2.2/pci.ids.gz -o pci.ids.gz && \
 	gzip -d -v pci.ids.gz && \
 	rm -rfv ./pci.ids.gz
 
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.8-1789546276
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.8-1794186349
 
 ARG VERSION
 ### Required OpenShift Labels

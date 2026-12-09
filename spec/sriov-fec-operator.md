@@ -1028,3 +1028,4 @@ As described in [pf-bb-config application documentation](https://github.com/inte
 - It is not expected to happen that Operator daemon pod to be killed and restarted by itself, but for any external event reason (one such example is probe failures) if the daemon pod happens to be restarted, then pf-bb-config application run in the daemon mode will also be terminated and will be restarted and reconfigure the accelerator in the new instance of daemon pod that deployed automatically.
 - In the event of daemon pod restarts, DU application may not be able to use the VF interface. To recover from this state, DU application should release the VF interface and reconfigure VF interface (or DU application terminate and restart) as referenced in pf-bb-config documentation.
 - Reset of other Operator pods ie., manager and labeler will not cause any interruption for application to use VF interface.
+-

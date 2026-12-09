@@ -591,7 +591,7 @@ func readFileWithTelemetry(pciAddr string, log *logrus.Logger) ([]byte, error) {
 }
 
 func requestTelemetry(pciAddr string, log *logrus.Logger) error {
-	conn, err := net.Dial("unix", fmt.Sprintf("/tmp/pf_bb_config.%v.sock", pciAddr))
+	conn, err := net.Dial("unix", fmt.Sprintf("/run/pf_bb_config/pf_bb_config.%v.sock", pciAddr))
 	if err != nil {
 		log.WithField("pciAddr", pciAddr).WithError(err).Error("failed to open socket")
 		return err

@@ -13,6 +13,7 @@ This document provides high-level system features, issues, and limitations infor
     - [SRIOV-FEC Operator for OpenShift Operating System](#sriov-fec-operator-for-openshift-operating-system)
     - [SRIOV-FEC Operator for Ubuntu Operating System](#sriov-fec-operator-for-ubuntu-operating-system)
 - [Features for release](#features-for-release)
+    - [v2.13.0](#v2130)
     - [v2.12.2](#v2122)
     - [v2.12.1](#v2121)
     - [v2.12.0](#v2120)
@@ -49,6 +50,7 @@ This document provides high-level system features, issues, and limitations infor
 ## SRIOV-FEC Operator for OpenShift Operating System
 | Version            | Release Date   | OCP Version(s) compatibility | Verified on OCP                              |
 |--------------------|----------------|------------------------------|----------------------------------------------|
+| [v2.13.0](#v2130)  | December 2026  | 4.12 and higher versions     | 4.12 and higher (latest stable versions)     |
 | [v2.12.2](#v2122)  | September 2026 | 4.12 and higher versions     | 4.12 and higher (latest stable versions)     |
 | [v2.12.0](#v2120)  | Sept 2025      | 4.12 and higher versions     | 4.12 and higher (latest stable versions)     |
 | [v2.11.1](#v2111)  | Apr 2025       | 4.12 and higher versions     | 4.12 and higher (latest stable versions)     |
@@ -80,6 +82,7 @@ This document provides high-level system features, issues, and limitations infor
 ## SRIOV-FEC Operator for Ubuntu Operating System
 | Version            | Release Date   | Ubuntu OS Version    | K8s Version          |
 |--------------------|----------------|----------------------|----------------------|
+| [v2.13.0](#v2130)  | December 2026  | v24.04 LTS           | v1.28                |
 | [v2.12.2](#v2122)  | September 2026 | v24.04 LTS           | v1.28                |
 | [v2.12.1](#v2121)  | June 2026      | v24.04 LTS           | v1.28                |
 | [v2.12.0](#v2120)  | Sept 2025      | v24.04 LTS           | v1.26, v1.28         |
@@ -94,6 +97,29 @@ This document provides high-level system features, issues, and limitations infor
 
 
 # Features for release
+
+## v2.13.0
+### New features
+- None
+
+### Changes to existing features
+- Updated the pf-bb-conf version to v26.11
+- Enabled SNC support for GNR-D
+  NUMA Topology details are not shared with cluster for GNR-D.
+  - GNR-D/HCC has only one NUMA
+  - GNR-D/XCC with SNC disable has only one NUMA
+  - GNR-D/XCC with SNC enable(two NUMA) topology details need to be dropped
+
+### Fixed issues
+- None
+
+### Known issues
+- None
+
+### Tested with Operating Systems
+- Ubuntu 24.04
+  - Kubernetes 1.28
+- OpenShift: 4.22
 
 ## v2.12.2
 ### New features

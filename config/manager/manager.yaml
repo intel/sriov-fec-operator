@@ -259,6 +259,8 @@ data:
                   mountPath: /var/log
                 - name: tmp
                   mountPath: /tmp
+                - name: run
+                  mountPath: /run
                 - name: lockdown
                   mountPath: /sys/kernel/security
                   readOnly: true
@@ -318,6 +320,8 @@ data:
               - name: logs
                 emptyDir: {}
               - name: tmp
+                emptyDir: {}
+              - name: run
                 emptyDir: {}
               - name: lockdown
                 hostPath:
